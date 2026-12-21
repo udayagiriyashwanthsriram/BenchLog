@@ -1,202 +1,153 @@
+# BenchLog — Laboratory Equipment & Maintenance Tracker
 
-# BenchLog
+BenchLog is a lightweight web application for managing laboratory equipment and maintenance work orders. It helps a college computer laboratory keep an organised equipment register, record faults, track repair progress, preserve status history, and monitor maintenance activity from one dashboard.
 
-### Laboratory Equipment & Maintenance Tracker
-
-BenchLog is a lightweight web application for managing laboratory equipment and maintenance records.
-
-It provides a central place to register equipment, report faults, track maintenance progress and maintain a history of repair activities.
-
-The project focuses on simplifying routine equipment management in college computer laboratories.
-
----
+![BenchLog dashboard](docs/screenshots/dashboard.png)
 
 ## Features
 
-- Equipment registration and retrieval.
-- Maintenance report creation and tracking.
-- Maintenance status management:
-  - Open
-  - In Progress
-  - Resolved
-- Repair history with activity notes and timestamps.
-- Duplicate active report detection for the same equipment and normalized issue title.
-- Dashboard statistics for equipment and maintenance activity.
-- Responsive web interface.
-- REST API documentation through Swagger UI.
+- **Equipment register:** add and view equipment with a unique asset code, category, laboratory, and location.
+- **Maintenance work orders:** report equipment faults with a title, description, priority, and reporter details.
+- **Status tracking:** follow work orders through `Open`, `In Progress`, and `Resolved` states.
+- **Repair history:** retain a timestamped history of status changes and technician notes.
+- **Duplicate-report detection:** prevent a second active report with the same normalised title for the same asset while an existing report is `Open` or `In Progress`.
+- **Operational dashboard:** view equipment totals, work-order totals, status counts, active work, and active high-priority work.
+- **REST API:** interact with the backend through documented FastAPI endpoints.
+- **Automated tests:** validate core API behaviour using pytest and FastAPI's test client.
 
-## Technology Stack
+## Technology stack
 
-| Component | Technology |
+| Layer | Technologies |
 |---|---|
-| Backend | Python, FastAPI |
-| Database | SQLite |
-| ORM | SQLAlchemy |
-| Data validation | Pydantic |
+| Backend | Python, FastAPI, Pydantic |
+| Database | SQLite, SQLAlchemy |
 | Frontend | HTML, CSS, JavaScript |
-| API testing | Swagger UI |
-| Automated testing | Pytest |
-| Development environment | Visual Studio Code |
+| API server | Uvicorn |
+| Testing | Pytest, FastAPI TestClient |
 
-## Application Structure
+## Project structure
 
 ```text
 BenchLog/
-│
 ├── backend/
 │   ├── routers/
 │   │   ├── assets.py
-│   │   ├── reports.py
-│   │   └── dashboard.py
-│   │
+│   │   ├── dashboard.py
+│   │   └── reports.py
 │   ├── services/
 │   │   └── duplicate_detection.py
-│   │
 │   ├── database.py
 │   ├── main.py
 │   ├── models.py
 │   └── schemas.py
-│
+├── database/
+│   └── .gitkeep
+├── docs/
+│   ├── screenshots/
+│   │   └── dashboard.png
+│   ├── data-model.md
+│   └── project-plan.md
 ├── frontend/
-│   ├── styles/
-│   │   └── style.css
-│   │
-│   ├── scripts/
-│   │   └── app.js
-│   │
+│   ├── scripts/app.js
+│   ├── styles/style.css
 │   ├── favicon.svg
 │   └── index.html
-│
-├── database/
-│   └── benchlog.db
-│
-├── docs/
-│   └── data-model.md
-│
 ├── tests/
 │   └── test_health.py
-│
-├── requirements.txt
 ├── .gitignore
-└── README.md
+├── README.md
+└── requirements.txt
 ```
 
-The SQLite database is created locally when the application is initialized.
-
-## Getting Started
-
-### Requirements
-
-- Python 3.13
-- pip
-- Git
-- Visual Studio Code (recommended)
+## Run locally
 
 ### 1. Clone the repository
 
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+```powershell
+git clone https://github.com/udayagiriyashwanthsriram/BenchLog.git
 cd BenchLog
 ```
 
-Replace the repository URL with your actual GitHub repository address.
-
-### 2. Create a virtual environment
-
-```bash
-python -m venv .venv
-```
-
-### 3. Activate the environment
-
-Windows PowerShell:
+### 2. Create and activate a virtual environment
 
 ```powershell
+py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 4. Install dependencies
+If PowerShell blocks activation, run the project interpreter directly in the later commands using `\.venv\Scripts\python.exe`.
 
-```bash
-python -m pip install -r requirements.txt
+### 3. Install dependencies
+
+```powershell
+python -m pip install --upgrade pip
+pip install -r requirements.txt
 ```
 
-### 5. Start the application
+### 4. Start the application
 
-```bash
+Run from the project root:
+
+```powershell
 python -m uvicorn backend.main:app --reload
 ```
 
-### 6. Open BenchLog
+Open the application at:
 
-Application:
+- **Dashboard:** http://127.0.0.1:8000/
+- **API documentation:** http://127.0.0.1:8000/docs
+- **Health check:** http://127.0.0.1:8000/health
 
-http://127.0.0.1:8000/
+The SQLite database is created/used locally in the `database/` directory. Database files are excluded from Git so local lab records are not uploaded with the source code.
 
-API documentation:
-
-http://127.0.0.1:8000/docs
-
-Health check:
-
-http://127.0.0.1:8000/health
-
-## API Overview
+## API endpoints
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | /api/assets/ | Retrieve equipment |
-| POST | /api/assets/ | Register equipment |
-| GET | /api/assets/{asset_id} | Retrieve one asset |
-| GET | /api/reports/ | Retrieve maintenance reports |
-| POST | /api/reports/ | Create maintenance report |
-| GET | /api/reports/{report_id} | Retrieve one report |
-| PATCH | /api/reports/{report_id}/status | Update maintenance status |
-| GET | /api/reports/{report_id}/history | Retrieve repair history |
-| GET | /api/dashboard/summary | Retrieve dashboard statistics |
+| `GET` | `/health` | Check service health |
+| `GET` | `/api/assets/` | List registered equipment |
+| `POST` | `/api/assets/` | Register equipment |
+| `GET` | `/api/assets/{asset_id}` | Retrieve one equipment record |
+| `GET` | `/api/reports/` | List maintenance work orders |
+| `POST` | `/api/reports/` | Create a maintenance work order |
+| `GET` | `/api/reports/{report_id}` | Retrieve one work order |
+| `PATCH` | `/api/reports/{report_id}/status` | Update work-order status and add a note |
+| `GET` | `/api/reports/{report_id}/history` | Retrieve status-change history |
+| `GET` | `/api/dashboard/summary` | Retrieve dashboard statistics |
 
-## Duplicate Detection
+Interactive request schemas and response examples are available in the FastAPI documentation at `/docs` while the application is running.
 
-BenchLog checks for an existing active maintenance report before creating a new one.
+## Data model
 
-The check considers:
-- The same equipment.
-- The normalized issue title.
-- Existing reports with Open or In Progress status.
+BenchLog uses three main entities:
 
-Title normalization ignores capitalization and repeated spaces.
+- **Asset:** equipment identity, asset code, category, laboratory, and location.
+- **MaintenanceReport:** the reported issue, linked asset, priority, current status, reporter, and timestamps.
+- **RepairHistory:** each recorded status transition, the previous and new status, a note, and its timestamp.
 
-The current application-level synchronization applies within a single server process. Multi-worker deployment requires additional database-level concurrency protection.
+An asset can have multiple maintenance reports. A maintenance report can have multiple repair-history entries.
 
-## Testing
+## Run tests
 
-The backend has an automated Pytest suite.
+From the project root, with the virtual environment active:
 
-Run:
-
-```bash
+```powershell
 python -m pytest tests/test_health.py -v
 ```
 
-The current verified suite contains 13 passing tests.
+The current test suite covers health checks, asset registration and retrieval, duplicate handling, work-order creation, status updates, repair history, and dashboard statistics.
 
-Tests use an isolated in-memory SQLite database, leaving the local application database untouched.
+## Current design and operational notes
 
-## Current Limitations
+- BenchLog is intended as a lightweight academic/laboratory operations project, not a production maintenance-management platform.
+- Duplicate detection and the in-process report lock protect normal single-server use. The lock does not coordinate multiple application worker processes; a multi-worker deployment should use database-enforced concurrency controls.
+- The project currently uses SQLite for local persistence. A larger multi-user deployment should evaluate an appropriate production database, authentication, authorisation, backups, and operational monitoring.
+- Do not commit the local SQLite database, virtual environment, secrets, or environment-specific files.
 
-BenchLog is a local development MVP.
+## Future improvements
 
-The following capabilities require further development before institutional deployment:
+Possible next steps include role-based access for lab staff and technicians, equipment search and filtering, exportable maintenance reports, notifications, and deployment with a production database.
 
-- User authentication and authorization.
-- Multi-user access control.
-- Database migration management.
-- Backup and recovery.
-- Production deployment.
-- Database-level protection for concurrent duplicate submissions across multiple processes.
+## License
 
-## Project Objective
-
-The objective of BenchLog is to provide a straightforward and maintainable system for managing laboratory equipment and its maintenance lifecycle.
-
-The project demonstrates practical application development using Python, REST APIs, relational databases and frontend integration.
+No open-source license has been specified yet. All rights remain with the project owner unless a license is added to this repository.
