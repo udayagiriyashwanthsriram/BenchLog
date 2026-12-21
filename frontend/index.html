@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#252a30">
+    <meta
+        name="description"
+        content="BenchLog laboratory equipment and maintenance records."
+    >
+
+    <link
+        rel="icon"
+        type="image/svg+xml"
+        href="/static/favicon.svg?v=1"
+    >
+
+    <title>BenchLog | Equipment Records</title>
+
+    <link rel="stylesheet" href="/static/styles/style.css?v=4">
+    <script src="/static/scripts/app.js?v=4" defer></script>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+
+        <a href="/" class="brand">
+            <span class="brand-mark">BL</span>
+
+            <span class="brand-name">
+                BenchLog
+                <small>LAB EQUIPMENT RECORDS</small>
+            </span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="nav-heading">WORKSPACE</p>
+
+        <nav class="navigation">
+
+            <a href="#overview" class="nav-link active">
+                <span>01</span> Overview
+            </a>
+
+            <a href="#assets" class="nav-link">
+                <span>02</span> Equipment
+            </a>
+
+            <a href="#reports" class="nav-link">
+                <span>03</span> Work orders
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-card">
+
+                <span
+                    class="system-indicator"
+                    id="connection-indicator"
+                ></span>
+
+                <div>
+                    <strong>Backend connection</strong>
+                    <small id="connection-status">Connecting...</small>
+                </div>
+
+            </div>
+
+            <p class="sidebar-version">
+                BENCHLOG · VERSION 0.1.0
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                WORKSPACE <span>/</span> OVERVIEW
+            </div>
+
+            <button
+                type="button"
+                class="refresh-button"
+                id="refresh-button"
+            >
+                ↻ Refresh
+            </button>
+
+        </header>
+
+
+        <section class="page-intro" id="overview">
+
+            <div>
+                <p class="eyebrow">LABORATORY OPERATIONS</p>
+
+                <h1>Overview</h1>
+
+                <p class="page-description">
+                    Equipment inventory and current maintenance activity.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="primary-button"
+                id="add-report-button"
+            >
+                + Create work order
+            </button>
+
+        </section>
+
+
+        <section class="statistics-grid">
+
+            <article class="stat-card">
+                <div class="stat-label">Equipment registered</div>
+                <strong class="stat-value" id="total-assets">—</strong>
+                <p class="stat-description">Total assets in inventory</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-label">Work orders</div>
+                <strong class="stat-value" id="total-reports">—</strong>
+                <p class="stat-description">All recorded maintenance requests</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-label">Open</div>
+                <strong class="stat-value" id="open-reports">—</strong>
+                <p class="stat-description">Awaiting attention</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-label">In progress</div>
+                <strong class="stat-value" id="in-progress-reports">—</strong>
+                <p class="stat-description">Under maintenance</p>
+            </article>
+
+        </section>
+
+
+        <section class="summary-strip">
+
+            <div>
+                <span>Resolved</span>
+                <strong id="resolved-reports">—</strong>
+            </div>
+
+            <div>
+                <span>Active</span>
+                <strong id="active-reports">—</strong>
+            </div>
+
+            <div>
+                <span>High priority active</span>
+                <strong id="high-priority-active">—</strong>
+            </div>
+
+        </section>
+
+
+        <!-- EQUIPMENT REGISTER -->
+
+        <section class="content-section" id="assets">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">INVENTORY</p>
+                    <h2>Equipment register</h2>
+                    <p>Registered assets and their assigned locations.</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="add-asset-button"
+                >
+                    + Register equipment
+                </button>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ASSET CODE</th>
+                            <th>EQUIPMENT</th>
+                            <th>CATEGORY</th>
+                            <th>LABORATORY</th>
+                            <th>LOCATION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="assets-table-body">
+                        <tr>
+                            <td colspan="5" class="loading-cell">
+                                Loading equipment...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- WORK ORDERS -->
+
+        <section class="content-section" id="reports">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">MAINTENANCE</p>
+                    <h2>Work orders</h2>
+                    <p>Reported faults and their current repair status.</p>
+                </div>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>REFERENCE</th>
+                            <th>ASSET</th>
+                            <th>ISSUE</th>
+                            <th>PRIORITY</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reports-table-body">
+                        <tr>
+                            <td colspan="6" class="loading-cell">
+                                Loading work orders...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer class="app-footer">
+            <span>BENCHLOG / EQUIPMENT RECORDS</span>
+            <span>Local laboratory operations system</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- REGISTER EQUIPMENT -->
+
+<dialog id="asset-dialog" class="form-dialog">
+
+    <form id="asset-form">
+
+        <div class="dialog-header">
+            <div>
+                <p class="eyebrow">INVENTORY</p>
+                <h2>Register equipment</h2>
+            </div>
+
+            <button
+                type="button"
+                class="close-button"
+                data-close-dialog
+                aria-label="Close"
+            >×</button>
+        </div>
+
+        <label for="asset-code">Asset code</label>
+        <input
+            id="asset-code"
+            name="asset_code"
+            placeholder="LAB-A-PC-003"
+            required
+            maxlength="50"
+        >
+
+        <label for="asset-name">Equipment name</label>
+        <input
+            id="asset-name"
+            name="name"
+            placeholder="Desktop Computer"
+            required
+            maxlength="100"
+        >
+
+        <label for="asset-category">Category</label>
+        <select id="asset-category" name="category" required>
+            <option value="Computer">Computer</option>
+            <option value="Monitor">Monitor</option>
+            <option value="Printer">Printer</option>
+            <option value="Network Equipment">Network Equipment</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label for="asset-lab">Laboratory</label>
+        <input
+            id="asset-lab"
+            name="lab_name"
+            placeholder="Computer Lab A"
+            required
+            maxlength="100"
+        >
+
+        <label for="asset-location">Location</label>
+        <input
+            id="asset-location"
+            name="location"
+            placeholder="Block A, Room 101"
+            required
+            maxlength="150"
+        >
+
+        <div class="dialog-actions">
+
+            <button type="button" class="secondary-button" data-close-dialog>
+                Cancel
+            </button>
+
+            <button type="submit" class="primary-button">
+                Save equipment
+            </button>
+
+        </div>
+
+    </form>
+</dialog>
+
+
+<!-- CREATE WORK ORDER -->
+
+<dialog id="report-dialog" class="form-dialog">
+
+    <form id="report-form">
+
+        <div class="dialog-header">
+            <div>
+                <p class="eyebrow">MAINTENANCE</p>
+                <h2>Create work order</h2>
+            </div>
+
+            <button
+                type="button"
+                class="close-button"
+                data-close-dialog
+                aria-label="Close"
+            >×</button>
+        </div>
+
+        <label for="report-asset">Affected equipment</label>
+        <select id="report-asset" name="asset_id" required>
+            <option value="">Select equipment</option>
+        </select>
+
+        <label for="report-title">Issue title</label>
+        <input
+            id="report-title"
+            name="title"
+            placeholder="Computer not starting"
+            required
+            maxlength="150"
+        >
+
+        <label for="report-description">Description</label>
+        <textarea
+            id="report-description"
+            name="description"
+            placeholder="Describe the problem..."
+            required
+            minlength="5"
+        ></textarea>
+
+        <label for="report-priority">Priority</label>
+        <select id="report-priority" name="priority" required>
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+        </select>
+
+        <label for="reported-by">Reported by</label>
+        <input
+            id="reported-by"
+            name="reported_by"
+            placeholder="Student"
+            required
+            maxlength="100"
+        >
+
+        <div class="dialog-actions">
+
+            <button type="button" class="secondary-button" data-close-dialog>
+                Cancel
+            </button>
+
+            <button type="submit" class="primary-button">
+                Submit work order
+            </button>
+
+        </div>
+
+    </form>
+</dialog>
+
+
+<!-- WORK ORDER DETAILS -->
+
+<dialog id="report-details-dialog" class="form-dialog report-details-dialog">
+
+    <div class="dialog-header">
+
+        <div>
+            <p class="eyebrow">MAINTENANCE RECORD</p>
+            <h2 id="details-report-title">Work order</h2>
+        </div>
+
+        <button
+            type="button"
+            class="close-button"
+            data-close-dialog
+            aria-label="Close"
+        >×</button>
+
+    </div>
+
+    <div id="report-details-content">
+        <p class="loading-cell">Loading record...</p>
+    </div>
+
+    <section class="details-section">
+
+        <p class="eyebrow">WORKFLOW</p>
+        <h3>Update status</h3>
+
+        <form id="report-status-form">
+
+            <label for="report-status">New status</label>
+
+            <select id="report-status" name="status" required>
+                <option value="Open">Open</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+            </select>
+
+            <label for="status-note">Maintenance activity note</label>
+
+            <textarea
+                id="status-note"
+                name="note"
+                placeholder="Describe the work performed..."
+                minlength="3"
+                maxlength="1000"
+                required
+            ></textarea>
+
+            <div class="dialog-actions">
+
+                <button type="button" class="secondary-button" data-close-dialog>
+                    Close
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                    id="update-status-button"
+                >
+                    Save status
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <section class="details-section">
+
+        <p class="eyebrow">RECORD HISTORY</p>
+        <h3>Repair activity</h3>
+
+        <div id="report-history-content">
+            <p class="loading-cell">Loading history...</p>
+        </div>
+
+    </section>
+
+</dialog>
+
+
+<div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+></div>
+
+</body>
+</html>
